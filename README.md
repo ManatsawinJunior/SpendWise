@@ -34,3 +34,20 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
+
+## SideBar 
+1. Create componet folder in same root with app create Sidebar.tsx for create sidebar in layout.tsx [Main Layout]   Start with "use client" is a special directive that tells a component to run on the browser side (client-side) instead of rendering on the server (server-side) like typical components. This allows us to use features that require the DOM, hooks like `useState` and `useEffect`, or event handlers. 
+
+
+2. Import component from "next/navigation" and create alias "usePathname" retrun "Current path : /"
+3. Import ICON from lucide-react 
+
+            npm install lucide-react
+            
+    Call ICON component such as Settings, AlarmClockCheck ,etc. 
+    Reference :  [Lucide-react](https://lucide.dev/)
+
+4. Create Interface in types/index.ts for blueprint structure of menuItems.
+5. Create aside nav and .map() menuItems to nav side format.
