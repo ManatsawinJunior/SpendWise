@@ -3,6 +3,7 @@
 import { Transactions } from "@/types";
 import { categorySelect } from "@/types";
 import { useState } from "react";
+import { DeleteIcon } from "lucide-react";
 
 export default function TransactionsPage() {
   const [transactions, setTransactions] = useState<Transactions[]>([
@@ -56,6 +57,11 @@ export default function TransactionsPage() {
     setTransactions([newTransaction, ...transactions]);
     setFormData({ ...formData, title: "", amount: 0 });
   };
+
+  const DeleteTransaction = (id : string) => {
+    const updatedTransactions = transactions.filter((item) => item.id !== id);
+    setTransactions(updatedTransactions);
+  }
 
   return (
     <div className="p-8 ">
@@ -176,6 +182,12 @@ export default function TransactionsPage() {
                     <td className="p-2">{item.category}</td>
                     <td className="p-2">{item.type}</td>
                     <td className="p-2">{item.date}</td>
+                    <td className="p-2">
+                      <button
+                      onClick={() => DeleteTransaction(item.id)}>
+                        <DeleteIcon className="w-5 h-5 text-red-500" />
+                      </button>
+                    </td>
                   </tr>
                 );
               })}
