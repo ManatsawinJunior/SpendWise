@@ -13,3 +13,7 @@ export interface menuItems {
     href: string;
     icon: React.ReactNode;
 }
+
+export interface categorySelect {
+    category : string[]; 
+}
