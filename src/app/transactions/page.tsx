@@ -6,26 +6,7 @@ import { useState } from "react";
 import { DeleteIcon } from "lucide-react";
 
 export default function TransactionsPage() {
-  const [transactions, setTransactions] = useState<Transactions[]>([
-    {
-      id: "1",
-      title: "Salary June",
-      amount: 5000,
-      category: "salary",
-      type: "income",
-      createdAt: new Date().toISOString(),
-      date: "2024-06-01",
-    },
-    {
-      id: "2",
-      title: "Rent June",
-      amount: 1500,
-      category: "rent",
-      type: "expense",
-      createdAt: new Date().toISOString(),
-      date: "2024-06-03",
-    },
-  ]);
+  const [transactions, setTransactions] = useState<Transactions[]>([]);
 
   const category: categorySelect = {
     category: ["food", "rent", "salary", "entertainment", "other"],
@@ -163,18 +144,24 @@ export default function TransactionsPage() {
           </div>
         </div>
         <div>
-          <table className="w-full mt-6 border-collapse border border-gray-200">
-            <thead>
+          <table className="w-full mt-6 border-collapse border-2 border-gray-200">
+            <thead className="bg-gray-800 text-white">
               <tr>
                 <th className="text-left p-2">Title</th>
                 <th className="text-left p-2">Amount</th>
                 <th className="text-left p-2">Category</th>
                 <th className="text-left p-2">Type</th>
                 <th className="text-left p-2">Date</th>
+                <th className="text-left p-2">Operation</th>
               </tr>
             </thead>
-            <tbody>
-              {transactions.map((item) => {
+            <tbody className="border border-gray-200">
+              {transactions.length === 0 ? (<tr>
+                <td colSpan={6} className="text-center p-4" >
+                  No transactions available.
+                </td>
+              </tr>) : 
+              transactions.map((item) => {
                 return (
                   <tr key={item.id}>
                     <td className="p-2">{item.title}</td>
