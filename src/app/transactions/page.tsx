@@ -3,33 +3,13 @@
 import { Transactions } from "@/types";
 import { categorySelect } from "@/types";
 import { useState } from "react";
-import { DeleteIcon } from "lucide-react";
+import { DeleteIcon, EditIcon } from "lucide-react";
 
 export default function TransactionsPage() {
-  const [transactions, setTransactions] = useState<Transactions[]>([
-    {
-      id: "1",
-      title: "Salary June",
-      amount: 5000,
-      category: "salary",
-      type: "income",
-      createdAt: new Date().toISOString(),
-      date: "2024-06-01",
-    },
-    {
-      id: "2",
-      title: "Rent June",
-      amount: 1500,
-      category: "rent",
-      type: "expense",
-      createdAt: new Date().toISOString(),
-      date: "2024-06-03",
-    },
-  ]);
-
-  const category: categorySelect = {
-    category: ["food", "rent", "salary", "entertainment", "other"],
-  };
+  const [transactions, setTransactions] = useState<Transactions[]>([]);
+  const [editTransactionId, setEditTransactionId] = useState<string | null>(
+    null
+  );
 
   const [formData, setFormData] = useState<Transactions>({
     id: "",
@@ -40,28 +20,50 @@ export default function TransactionsPage() {
     createdAt: new Date().toISOString(),
     date: "",
   });
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-
-    const newTransaction: Transactions = {
-      id: Math.random().toString(36),
-      title: formData.title,
-      amount: formData.amount,
-      category: formData.category,
-      type: formData.type,
-      createdAt: new Date().toString(),
-      date: formData.date,
-    };
-
-    setTransactions([newTransaction, ...transactions]);
-    setFormData({ ...formData, title: "", amount: 0 });
+  const category: categorySelect = {
+    category: ["food", "rent", "salary", "entertainment", "other"],
   };
 
-  const DeleteTransaction = (id : string) => {
+  const handleSubmit = (e: React.FormEvent) => {
+
+    e.preventDefault();
+
+    if (editTransactionId) {
+      const updatedTransactions = transactions.map((t) =>
+        t.id === editTransactionId ? { ...formData, id: editTransactionId } : t
+      );
+
+      console.log("Updated Transactions:", updatedTransactions);
+
+      setTransactions(updatedTransactions);
+      setEditTransactionId(null);
+    } else {
+      
+      const newTransaction: Transactions = {
+        id: Math.random().toString(36),
+        title: formData.title,
+        amount: formData.amount,
+        category: formData.category,
+        type: formData.type,
+        createdAt: new Date().toString(),
+        date: formData.date,
+      };
+
+      setTransactions([newTransaction, ...transactions]);
+      setFormData({ ...formData, title: "", amount: 7 });
+    }
+  };
+
+  const DeleteTransaction = (id: string) => {
     const updatedTransactions = transactions.filter((item) => item.id !== id);
     setTransactions(updatedTransactions);
-  }
+  };
+
+  const EditTransaction = (item: Transactions) => {
+    // Edit functionality to be implemented
+    setEditTransactionId(item.id);
+    setFormData(item);
+  };
 
   return (
     <div className="p-8 ">
@@ -157,40 +159,54 @@ export default function TransactionsPage() {
                 type="submit"
                 className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition-colors"
               >
-                Add Item
+                Submit
               </button>
             </form>
           </div>
         </div>
         <div>
-          <table className="w-full mt-6 border-collapse border border-gray-200">
-            <thead>
+          <table className="w-full mt-6 border-collapse border-2 border-gray-200">
+            <thead className="bg-gray-800 text-white">
               <tr>
                 <th className="text-left p-2">Title</th>
                 <th className="text-left p-2">Amount</th>
                 <th className="text-left p-2">Category</th>
                 <th className="text-left p-2">Type</th>
                 <th className="text-left p-2">Date</th>
+                <th className="text-left p-2">Operation</th>
               </tr>
             </thead>
-            <tbody>
-              {transactions.map((item) => {
-                return (
-                  <tr key={item.id}>
-                    <td className="p-2">{item.title}</td>
-                    <td className="p-2">{item.amount}</td>
-                    <td className="p-2">{item.category}</td>
-                    <td className="p-2">{item.type}</td>
-                    <td className="p-2">{item.date}</td>
-                    <td className="p-2">
-                      <button
-                      onClick={() => DeleteTransaction(item.id)}>
-                        <DeleteIcon className="w-5 h-5 text-red-500" />
-                      </button>
-                    </td>
-                  </tr>
-                );
-              })}
+            <tbody className="border border-gray-200">
+              {transactions.length === 0 ? (
+                <tr>
+                  <td colSpan={6} className="text-center p-4">
+                    No transactions available.
+                  </td>
+                </tr>
+              ) : (
+                transactions.map((item) => {
+                  return (
+                    <tr key={item.id}>
+                      <td className="p-2">{item.title}</td>
+                      <td className="p-2">{item.amount}</td>
+                      <td className="p-2">{item.category}</td>
+                      <td className="p-2">{item.type}</td>
+                      <td className="p-2">{item.date}</td>
+                      <td className="p-2 items-center flex">
+                        <button
+                          onClick={() => DeleteTransaction(item.id)}
+                          className="mr-2"
+                        >
+                          <DeleteIcon className="w-5 h-5 text-red-500" />
+                        </button>
+                        <button onClick={() => EditTransaction(item)}>
+                          <EditIcon className="w-5 h-5 text-blue-500" />
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })
+              )}
             </tbody>
           </table>
         </div>
