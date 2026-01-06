@@ -8,6 +8,7 @@ import {
   AlarmClockCheck,
   Settings,
   CircleDollarSign,
+  LogOut
 } from "lucide-react";
 import path from "path";
 
@@ -29,6 +30,7 @@ export default function Sidenvbar() {
       icon: <AlarmClockCheck size={16} />,
     },
     { name: "Settings", href: "/settings", icon: <Settings size={16} /> },
+    { name: "Logout", href: "/layoutlist", icon: <LogOut size={16} /> }
   ];
 
   return (
